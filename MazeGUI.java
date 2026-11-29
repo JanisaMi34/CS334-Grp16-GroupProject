@@ -6,6 +6,10 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.io.File;
 
+/**
+ * 
+ * MazeGUI
+ */
 public class MazeGUI extends JFrame {
 	private Board originalBoard;
 	private Board currentBoard;
@@ -17,6 +21,9 @@ public class MazeGUI extends JFrame {
 	private int coinCounter;  // local variable to store the number of coins collected
 	private String[] options = {"Yes", "No"};
 
+	/**
+	 * 
+	 */
 	public MazeGUI() {
 		setTitle("16-Bit Maze");
 		setSize(640, 480); // Adjusted for 10x5 grid with scaling
@@ -30,8 +37,15 @@ public class MazeGUI extends JFrame {
 		add(infoPanel, BorderLayout.NORTH);
 		add(gamePanel, BorderLayout.CENTER);
 
-		// Handle Keyboard Input
+		/**
+		 * Handle Keyboard Input
+		 * 
+		 */
 		addKeyListener(new KeyAdapter() {
+			/**			
+			 * 
+			 * 
+			 */
 			@Override
 			public void keyPressed(KeyEvent e) {
 				if (engine == null)
@@ -53,12 +67,15 @@ public class MazeGUI extends JFrame {
 				// Check for victory
 				// FIXED: Score calculation: score = (steps * -1) + (coins * 5)
 				if (engine.playerWins()) {
-					int totalPoints = (infoPanel.getInfoSteps() * -1) + (infoPanel.getInfoCoins() * 5);
+					int steps = currentBoard.stepCounter.getSteps();
+					int coins = engine.getCoins();
+					int totalPoints = (steps * -1) + (coins * 5);
+
 					JOptionPane.showMessageDialog(MazeGUI.this,
 							"Congratulations! You found the exit.\nYou got " + totalPoints + "points",
 							"Level Complete", JOptionPane.INFORMATION_MESSAGE);
+				
 					// Optional: Disable engine to prevent movement after win
-
 					int choice = JOptionPane.showOptionDialog(MazeGUI.this,"Would you like to restart?","Level Complete",JOptionPane.DEFAULT_OPTION,
 						JOptionPane.QUESTION_MESSAGE,
 						null,
@@ -86,6 +103,9 @@ public class MazeGUI extends JFrame {
 		});
 	}
 
+	/**
+	 * 
+	 */
 	private void initMenu() {
 		JMenuBar menuBar = new JMenuBar();
 		JMenu gameMenu = new JMenu("Game");
@@ -103,6 +123,9 @@ public class MazeGUI extends JFrame {
 		setJMenuBar(menuBar);
 	}
 
+	/**
+	 * 
+	 */
 	private void openFile() {
 		JFileChooser fileChooser = new JFileChooser(System.getProperty("user.dir"));
 		int result = fileChooser.showOpenDialog(this);
@@ -124,6 +147,9 @@ public class MazeGUI extends JFrame {
 		}
 	}
 
+	/**
+	 * 
+	 */
 	private void resetGame() {
 		if (originalBoard != null) {
 			currentBoard = originalBoard.clone();
@@ -136,11 +162,18 @@ public class MazeGUI extends JFrame {
 		}
 	}
 
-	// Inner class for information panel
+	/**
+	 * Inner class for information panel
+	 * 
+	 * InfoPanel
+	 */
 	private class InfoPanel extends JPanel {
 		private JLabel infoSteps;
 		private JLabel infoCoins;
 
+		/**
+		 * 
+		 */
 		public InfoPanel() {
 			this.setLayout(new FlowLayout());
 			this.add(new JLabel("Steps: "));
@@ -156,37 +189,68 @@ public class MazeGUI extends JFrame {
 			this.add(infoCoins);
 		}
 
+		/**
+		 * 
+		 * @param remainingSteps
+		 */
 		public void setInfoSteps(int remainingSteps) {
 			this.infoSteps.setText(Integer.toString(remainingSteps));
 		}
 
+		/**
+		 * 
+		 * @return
+		 */
 		public int getInfoSteps() {
 			return Integer.parseInt(this.infoSteps.getText());
 		}
 
+		/**
+		 * 
+		 * @param infoCoins
+		 */
 		public void setInfoCoins(int infoCoins) {
 			this.infoCoins.setText(Integer.toString(infoCoins));
 		}
 
+		/**
+		 * 
+		 * @return
+		 */
 		public int getInfoCoins() {
 			return Integer.parseInt(this.infoCoins.getText());
 		}
 	}
 
-	// Inner class for custom rendering
+	/**
+	 * Inner class for custom rendering
+	 * 
+	 * GamePanel
+	 */
 	private class GamePanel extends JPanel {
 		private Board board;
 		private final int TILE_SIZE = 64; // Scale up for visibility
 
+		/**
+		 * 
+		 * @param board
+		 */
 		public void setBoard(Board board) {
 			this.board = board;
 		}
 
+		/**
+		 * 
+		 */
 		public void clearBoard(){
 			this.board = null;
 			repaint();
 		}
 
+		/**		
+		 * 
+		 * 
+		 */
 		@Override
 		protected void paintComponent(Graphics g) {
 			super.paintComponent(g);
@@ -201,6 +265,14 @@ public class MazeGUI extends JFrame {
 			}
 		}
 
+		/**
+		 * 
+		 * 
+		 * @param g
+		 * @param type
+		 * @param x
+		 * @param y
+		 */
 		private void drawTile(Graphics g, int type, int x, int y) {
 			// Placeholder colors until you link the sprite loading logic
 			switch (type) {
@@ -218,6 +290,11 @@ public class MazeGUI extends JFrame {
 		}
 	}
 
+	/**
+	 * Launches maze game application
+	 * 
+	 * @param args
+	 */
 	public static void main(String[] args) {
 		SwingUtilities.invokeLater(() -> new MazeGUI().setVisible(true));
 	}

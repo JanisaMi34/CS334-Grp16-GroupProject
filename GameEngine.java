@@ -1,6 +1,11 @@
 package edu.txst.project;
 import java.util.ArrayList;
 
+/**
+ * Manages the core game logic.
+ * 
+ * GameEngine
+ */
 public class GameEngine {
 	private Board board;
 	private int playerRow;
@@ -19,12 +24,22 @@ public class GameEngine {
 	private static final int PLAYER = 6;
 	private static final int HACKER = 7;
 
+	/**
+	 * Creates board for maze game.
+	 * 
+	 * @param board game board for current maze level
+	 */
 	public GameEngine(Board board) {
 		this.board = board;
 		findPlayer();
 		findExit();
 	}
 
+	/**
+	 * Checks if the player won.
+	 * 
+	 * @return true if player is on the exit tile
+	 */
 	public boolean playerWins() {   // updated to check for multiple exits
 		for (int[] exit : exits) {
 			if (playerRow == exit [0] && playerCol == exit[1]){
@@ -34,6 +49,10 @@ public class GameEngine {
 		return false;
 	}
 
+	/**
+	 * Finds the player's starting coordinates.
+	 * 
+	 */
 	private void findPlayer() {
 		for (int r = 0; r < 6; r++) {
 			for (int c = 0; c < 10; c++) {
@@ -46,6 +65,10 @@ public class GameEngine {
 		}
 	}
 
+	/**
+	 * Finds the exit coordinate tile(s).
+	 * 
+	 */
 	private void findExit() {
 		for (int r = 0; r < 6; r++) {
 			for (int c = 0; c < 10; c++) {     				// Same code as before up to this point, but now we are adding the exit coordinates to an array list instead of just storing one exit
