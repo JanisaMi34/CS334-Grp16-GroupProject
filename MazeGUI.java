@@ -69,7 +69,7 @@ public class MazeGUI extends JFrame {
 					int totalPoints = (steps * -1) + (coins * 5);
 
 					JOptionPane.showMessageDialog(MazeGUI.this,
-							"Congratulations! You found the exit.\nYour got " + totalPoints + "points",
+							"Congratulations! You found the exit.\nYou got " + totalPoints + "points",
 							"Level Complete", JOptionPane.INFORMATION_MESSAGE);
 				
 					// Optional: Disable engine to prevent movement after win
@@ -123,6 +123,7 @@ public class MazeGUI extends JFrame {
 			gamePanel.repaint();
 			// Reset coins
 			infoPanel.setInfoCoins(0);
+			infoPanel.setInfoSteps(0);
 		}
 	}
 
@@ -138,6 +139,7 @@ public class MazeGUI extends JFrame {
 			gamePanel.repaint();
 			// Reset Coins
 			infoPanel.setInfoCoins(0);
+			infoPanel.setInfoSteps(0);
 		}
 	}
 
@@ -267,6 +269,7 @@ public class MazeGUI extends JFrame {
 				case 2 -> g.setColor(Color.YELLOW); // Coin
 				case 5 -> g.setColor(Color.MAGENTA); // Exit
 				case 6 -> g.setColor(Color.BLUE); // Player
+				case 7 -> g.setColor(Color.RED); // Hacker
 				default -> g.setColor(Color.BLACK);
 			}
 			g.fillRect(x, y, TILE_SIZE, TILE_SIZE);
