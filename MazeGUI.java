@@ -7,6 +7,8 @@ import java.awt.event.KeyEvent;
 import java.io.File;
 
 /**
+ * Provides the graphical user interface for the maze game, handling menu actions, 
+ * keyboard movement, score calculation, and board rendering.
  * 
  * MazeGUI
  */
@@ -22,7 +24,7 @@ public class MazeGUI extends JFrame {
 	private String[] options = {"Yes", "No"};
 
 	/**
-	 * 
+	 * Initializes the main game window, menu bar, display panels, and keyboard listeners.
 	 */
 	public MazeGUI() {
 		setTitle("16-Bit Maze");
@@ -37,14 +39,12 @@ public class MazeGUI extends JFrame {
 		add(infoPanel, BorderLayout.NORTH);
 		add(gamePanel, BorderLayout.CENTER);
 
-		/**
-		 * Handle Keyboard Input
-		 * 
-		 */
+		// Handles keyboard input
 		addKeyListener(new KeyAdapter() {
 			/**			
+			 * Handles arrow key presses to move the player and check for victory.
 			 * 
-			 * 
+			 * @param e the key event
 			 */
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -104,6 +104,7 @@ public class MazeGUI extends JFrame {
 	}
 
 	/**
+	 * Builds the start up menu for application.
 	 * 
 	 */
 	private void initMenu() {
@@ -124,6 +125,7 @@ public class MazeGUI extends JFrame {
 	}
 
 	/**
+	 * Opens the file for game level.
 	 * 
 	 */
 	private void openFile() {
@@ -148,6 +150,7 @@ public class MazeGUI extends JFrame {
 	}
 
 	/**
+	 * Resets the current game back to default.
 	 * 
 	 */
 	private void resetGame() {
@@ -172,7 +175,7 @@ public class MazeGUI extends JFrame {
 		private JLabel infoCoins;
 
 		/**
-		 * 
+		 * Panel that shows information about current game.
 		 */
 		public InfoPanel() {
 			this.setLayout(new FlowLayout());
@@ -190,32 +193,36 @@ public class MazeGUI extends JFrame {
 		}
 
 		/**
+		 * Updates infoSteps to current number of steps taken.
 		 * 
-		 * @param remainingSteps
+		 * @param remainingSteps steps taken
 		 */
 		public void setInfoSteps(int remainingSteps) {
 			this.infoSteps.setText(Integer.toString(remainingSteps));
 		}
 
 		/**
+		 * Returns the step information.
 		 * 
-		 * @return
+		 * @return step information
 		 */
 		public int getInfoSteps() {
 			return Integer.parseInt(this.infoSteps.getText());
 		}
 
 		/**
+		 * Updates the coin information.
 		 * 
-		 * @param infoCoins
+		 * @param infoCoins coin information
 		 */
 		public void setInfoCoins(int infoCoins) {
 			this.infoCoins.setText(Integer.toString(infoCoins));
 		}
 
 		/**
+		 * Returns the coin information.
 		 * 
-		 * @return
+		 * @return coin information
 		 */
 		public int getInfoCoins() {
 			return Integer.parseInt(this.infoCoins.getText());
@@ -232,14 +239,16 @@ public class MazeGUI extends JFrame {
 		private final int TILE_SIZE = 64; // Scale up for visibility
 
 		/**
+		 * Sets the game board 
 		 * 
-		 * @param board
+		 * @param board the game board being rendered
 		 */
 		public void setBoard(Board board) {
 			this.board = board;
 		}
 
 		/**
+		 * Clears the game board
 		 * 
 		 */
 		public void clearBoard(){
@@ -248,7 +257,7 @@ public class MazeGUI extends JFrame {
 		}
 
 		/**		
-		 * 
+		 * Paints the game board
 		 * 
 		 */
 		@Override
@@ -266,12 +275,13 @@ public class MazeGUI extends JFrame {
 		}
 
 		/**
+		 * For a tile to be drawn, it takes the type and colors
+		 * it depending on the given type.
 		 * 
-		 * 
-		 * @param g
-		 * @param type
-		 * @param x
-		 * @param y
+		 * @param g graphics for drawing
+		 * @param type cell type
+		 * @param x x coordinate
+		 * @param y y coordinate
 		 */
 		private void drawTile(Graphics g, int type, int x, int y) {
 			// Placeholder colors until you link the sprite loading logic
@@ -293,7 +303,7 @@ public class MazeGUI extends JFrame {
 	/**
 	 * Launches maze game application
 	 * 
-	 * @param args
+	 * @param args arguments
 	 */
 	public static void main(String[] args) {
 		SwingUtilities.invokeLater(() -> new MazeGUI().setVisible(true));
