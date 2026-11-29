@@ -42,7 +42,7 @@ public class GameEngine {
 	 */
 	public boolean playerWins() {   // updated to check for multiple exits
 		for (int[] exit : exits) {
-			if (playerRow == exit [0] && playerCol == exit[1]){
+			if (playerRow == exit[0] && playerCol == exit[1]){
 				return true;
 			}
 		}
@@ -73,7 +73,6 @@ public class GameEngine {
 		for (int r = 0; r < 6; r++) {
 			for (int c = 0; c < 10; c++) {     				// Same code as before up to this point, but now we are adding the exit coordinates to an array list instead of just storing one exit
 				if (board.getCell(r, c) == EXIT) {
-					System.out.println("test");
 					exitRow = r;
 					exitCol = c;
 					exits.add(new int[]{exitRow, exitCol});

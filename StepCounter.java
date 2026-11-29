@@ -16,8 +16,10 @@ public class StepCounter {
 	}
 
 	public void decreaseSteps(int stepMinus) {  // Decrease steps by a specified amount ( used in the hacker cell )
-		if (steps > 0) {
+		if (steps >= stepMinus) {
 			steps -= stepMinus;
+		}else if(steps > 0){
+			steps = 0;
 		}
 	}
 
