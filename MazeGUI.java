@@ -13,9 +13,7 @@ public class MazeGUI extends JFrame {
 	private GamePanel gamePanel;
 	private InfoPanel infoPanel;
 	private JMenuItem resetItem;
-	private int stepCounter;  // local variable to track steps taken
-	private int coinCounter;  // local variable to store the number of coins collected
-	private String[] options = {"Yes", "No"};
+	private int stepCounter;
 
 	public MazeGUI() {
 		setTitle("16-Bit Maze");
@@ -43,11 +41,10 @@ public class MazeGUI extends JFrame {
 					case KeyEvent.VK_LEFT -> engine.movePlayer(0, -1);
 					case KeyEvent.VK_RIGHT -> engine.movePlayer(0, 1);
 				}
-				stepCounter = currentBoard.stepCounter.getSteps();  // pull step counter from stepcounter class
-				infoPanel.setInfoSteps(stepCounter);				// update the info panel with the current step count
-				coinCounter = engine.getCoins();  					// pull coin counter directly from engine class
-				infoPanel.setInfoCoins(coinCounter);				// update the info panel with the current coin count
-
+				stepCounter = currentBoard.stepCounter.getSteps();
+				infoPanel.setInfoSteps(stepCounter);
+				// Added update to infoPanel, updates whenever key is pressed
+				infoPanel.setInfoCoins(engine.getCoins());
 				gamePanel.repaint();
 
 				// Check for victory
@@ -55,32 +52,11 @@ public class MazeGUI extends JFrame {
 				if (engine.playerWins()) {
 					int totalPoints = (infoPanel.getInfoSteps() * -1) + (infoPanel.getInfoCoins() * 5);
 					JOptionPane.showMessageDialog(MazeGUI.this,
-							"Congratulations! You found the exit.\nYou got " + totalPoints + "points",
+							"Congratulations! You found the exit.\nYour got " + totalPoints + "points",
 							"Level Complete", JOptionPane.INFORMATION_MESSAGE);
 					// Optional: Disable engine to prevent movement after win
-
-					int choice = JOptionPane.showOptionDialog(MazeGUI.this,"Would you like to restart?","Level Complete",JOptionPane.DEFAULT_OPTION,
-						JOptionPane.QUESTION_MESSAGE,
-						null,
-						options,
-						options[0]
-					);
-
-					if (choice == 0){
-						resetGame();
-					}
-					else if (choice == 1){
 					engine = null;
-					currentBoard = null;		// extra cleaning, not necessarily necessary but may prevent duplication errors.
-
 					resetItem.setEnabled(false);
-
-					gamePanel.clearBoard();     // new method in gamePanel used to clear the board
-
-					infoPanel.setInfoSteps(0);  // resets steps to 0
-					infoPanel.setInfoCoins(0);	   // resets coins to 0
-
-					}
 				}
 			}
 		});
@@ -132,7 +108,6 @@ public class MazeGUI extends JFrame {
 			gamePanel.repaint();
 			// Reset Coins
 			infoPanel.setInfoCoins(0);
-			infoPanel.setInfoSteps(0);
 		}
 	}
 
@@ -182,11 +157,6 @@ public class MazeGUI extends JFrame {
 			this.board = board;
 		}
 
-		public void clearBoard(){
-			this.board = null;
-			repaint();
-		}
-
 		@Override
 		protected void paintComponent(Graphics g) {
 			super.paintComponent(g);
@@ -209,7 +179,6 @@ public class MazeGUI extends JFrame {
 				case 2 -> g.setColor(Color.YELLOW); // Coin
 				case 5 -> g.setColor(Color.MAGENTA); // Exit
 				case 6 -> g.setColor(Color.BLUE); // Player
-				case 7 -> g.setColor(Color.RED); // Hacker
 				default -> g.setColor(Color.BLACK);
 			}
 			g.fillRect(x, y, TILE_SIZE, TILE_SIZE);
